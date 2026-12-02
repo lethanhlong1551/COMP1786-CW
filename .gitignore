@@ -1,0 +1,12 @@
+# Visual Studio / .NET MAUI
+.vs/
+bin/
+obj/
+*.user
+
+# Android Studio / Gradle
+.gradle/
+.idea/
+build/
+local.properties
+*.iml

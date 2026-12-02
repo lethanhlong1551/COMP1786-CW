@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUIEventManager.MainPage"
+             Title="Event Manager - User App">
+
+    <Grid RowDefinitions="Auto, Auto, *" Padding="10">
+
+        <!-- Search Bar (Tìm kiếm theo Name hoặc Date) -->
+        <SearchBar Grid.Row="0"
+                   x:Name="sbSearch"
+                   Placeholder="Search event by name or date (DD/MM/YYYY)..."
+                   TextChanged="OnSearchTextChanged" />
+
+        <!-- Tab Lọc Sự kiện Yêu thích (Câu h) -->
+        <HorizontalStackLayout Grid.Row="1" Spacing="10" Margin="0,5,0,10">
+            <Button Text="All Events" Clicked="OnShowAllClicked" BackgroundColor="#512BD4" TextColor="White" />
+            <Button Text="❤️ Favourites Only" Clicked="OnShowFavouritesClicked" BackgroundColor="#E91E63" TextColor="White" />
+            <Button Text="🔄 Refresh" Clicked="OnRefreshClicked" BackgroundColor="#607D8B" TextColor="White" />
+        </HorizontalStackLayout>
+
+        <!-- Danh sách Event -->
+        <CollectionView Grid.Row="2" x:Name="cvEvents">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="15" CornerRadius="10" BorderColor="#DDD">
+                        <Grid RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="*, Auto">
+
+                            <Label Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontAttributes="Bold" FontSize="18" />
+
+                            <!-- Nút thả tim Yêu thích (Câu h) -->
+                            <Button Grid.Row="0" Grid.Column="1" 
+                                    Text="{Binding FavouriteIcon}" 
+                                    FontSize="20"
+                                    BackgroundColor="Transparent"
+                                    Clicked="OnFavouriteToggled" />
+
+                            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Date, StringFormat='📅 Date: {0}'}" TextColor="Gray" Margin="0,2" />
+                            <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding Location, StringFormat='📍 Location: {0}'}" TextColor="Gray" Margin="0,2" />
+                            <Label Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding Organiser, StringFormat='👤 Organiser: {0}'}" TextColor="Gray" Margin="0,2" />
+
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
